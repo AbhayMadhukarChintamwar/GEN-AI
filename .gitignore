@@ -1,49 +1,39 @@
-**pdf
-
-# Python cache files
+# Python
 __pycache__/
 *.py[cod]
-*.pyo
 
 # Virtual environments
 venv/
 .venv/
 env/
 
-# Jupyter Notebook
+# Jupyter
 .ipynb_checkpoints/
 
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
+# Data science
+data/
+dataset/
+datasets/
 
 # Model files
 *.pkl
 *.joblib
 *.h5
-*.keras
 *.pt
 *.pth
 
-# Dataset files
-datasets/
-dataset/
-data/
+# Secrets
+.env
+.env.*
 
-# IDE files
-.vscode/
-
-# Logs
-*.log
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Node modules
+# Node
 node_modules/
 
-# Build files
-build/
-dist/
+# Cache and temporary files
+.cache/
+temp/
+tmp/
+*.log
+
+# IDE
+.vscode/
