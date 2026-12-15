@@ -1,39 +1,59 @@
-# Python
+
+# Python cache
 __pycache__/
 *.py[cod]
+*$py.class
 
-# Virtual environments
+# Python virtual environments
 venv/
 .venv/
 env/
+ENV/
+gen_ai/
+.conda/
+conda-env/
 
-# Jupyter
+# Jupyter Notebook
 .ipynb_checkpoints/
 
-# Data science
-data/
-dataset/
-datasets/
+# VS Code
+.vscode/
+
+# Jupyter / Python temporary files
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # Model files
 *.pkl
 *.joblib
 *.h5
+*.keras
 *.pt
 *.pth
+*.onnx
 
-# Secrets
+# Dataset files
+*.csv
+*.xlsx
+*.xls
+*.parquet
+
+# Environment variables and secrets
 .env
 .env.*
+!.env.example
+*.pem
+*.key
 
-# Node
-node_modules/
-
-# Cache and temporary files
-.cache/
-temp/
-tmp/
+# Logs
 *.log
 
-# IDE
-.vscode/
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
