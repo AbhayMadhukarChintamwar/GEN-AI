@@ -56,3 +56,25 @@ for epoch in range(5):
         optimizer.step()
         running += loss.item() * images.size(0)
     print(f"epoch {epoch + 1} loss {running / len(train_set):.5f}")
+
+
+# Using the trained model as an anomaly detector
+
+
+@torch.no_grad()
+def anomaly_score(images):
+    images = images.to(device)
+    recon = model(images)
+    return ((recon - images) ** 2).flatten(1).mean(dim=1)  # one score pe image
+
+
+test_set = datasets.MNIST(
+    "data", train=False, download=True, transform=transforms.ToTensor()
+)
+
+batch, _ = next(iter(DataLoader(test_set, batch_size=8)))
+
+normal_scores = anomaly_score(batch)
+weird_scores = anomaly_score(torch.rand_like(batch))  # random noise images
+print("digits :", normal_scores.mean().item())
+print("noise :", weird_scores.mean().item())  # should be much larger
