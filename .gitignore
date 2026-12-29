@@ -3,7 +3,9 @@
 __pycache__/
 *.py[cod]
 *$py.class
-
+*.pdf
+*.gz
+*-ubyte
 # Python virtual environments
 venv/
 .venv/
